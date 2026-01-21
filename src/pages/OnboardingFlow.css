@@ -1,0 +1,497 @@
+/* ========================================
+   Onboarding Flow Styles
+   ======================================== */
+
+.onboarding-page {
+    min-height: 100vh;
+    display: flex;
+    background: var(--bg-primary);
+}
+
+.onboarding-container {
+    flex: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Header ===== */
+.onboarding-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) 0;
+}
+
+.back-btn,
+.skip-btn {
+    min-width: 80px;
+}
+
+.step-indicator {
+    font-size: var(--text-sm);
+    color: var(--gray-400);
+    font-weight: var(--font-medium);
+}
+
+/* ===== Progress ===== */
+.onboarding-container .progress-bar {
+    margin-bottom: var(--space-8);
+}
+
+/* ===== Step Header ===== */
+.step-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+}
+
+.step-header h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-2);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.step-header p {
+    color: var(--gray-400);
+    font-size: var(--text-lg);
+}
+
+/* ===== Step Content ===== */
+.step-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.step-content {
+    flex: 1;
+    animation: fadeIn 0.3s ease;
+}
+
+/* ===== Event Grid ===== */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+}
+
+.event-grid .select-card {
+    padding: var(--space-6);
+}
+
+/* ===== Date Options ===== */
+.date-options {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    justify-content: center;
+}
+
+.date-toggle {
+    padding: var(--space-3) var(--space-6);
+    background: var(--bg-card);
+    border: 2px solid transparent;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: var(--font-medium);
+    color: var(--gray-300);
+}
+
+.date-toggle:hover {
+    background: var(--bg-card-hover);
+}
+
+.date-toggle.active {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--primary-500);
+    color: var(--primary-300);
+}
+
+.date-picker-wrapper {
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.date-input {
+    width: 100%;
+    text-align: center;
+    font-size: var(--text-xl);
+    color-scheme: dark;
+}
+
+.date-hint {
+    text-align: center;
+    margin-top: var(--space-4);
+    color: var(--gray-400);
+    font-size: var(--text-base);
+}
+
+/* ===== City Grid ===== */
+.city-search {
+    max-width: 400px;
+    margin: 0 auto var(--space-6);
+}
+
+.city-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+    margin-bottom: var(--space-6);
+}
+
+.city-chip {
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: var(--text-sm);
+}
+
+.city-chip:hover {
+    background: var(--bg-card-hover);
+}
+
+.city-chip.selected {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: var(--primary-500);
+    color: var(--primary-300);
+}
+
+.area-input {
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+/* ===== Guest Grid ===== */
+.guest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-4);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== Budget Grid ===== */
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.budget-card {
+    padding: var(--space-5);
+    background: var(--bg-card);
+    border: 2px solid transparent;
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: center;
+}
+
+.budget-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+.budget-card.selected {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--primary-500);
+}
+
+.budget-amount {
+    display: block;
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--gray-100);
+    margin-bottom: var(--space-1);
+}
+
+.budget-desc {
+    font-size: var(--text-sm);
+    color: var(--gray-400);
+}
+
+/* ===== Services Grid ===== */
+.services-hint {
+    text-align: center;
+    color: var(--gray-400);
+    margin-bottom: var(--space-4);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-3);
+}
+
+.service-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: var(--text-sm);
+    position: relative;
+}
+
+.service-chip:hover {
+    background: var(--bg-card-hover);
+}
+
+.service-chip.selected {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--primary-500);
+}
+
+.service-chip .check-mark {
+    position: absolute;
+    right: var(--space-2);
+    color: var(--success-500);
+    font-weight: var(--font-bold);
+}
+
+/* ===== Planning Grid ===== */
+.planning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+}
+
+/* ===== Manager Grid ===== */
+.manager-grid,
+.payment-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+}
+
+.manager-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+    background: var(--bg-card);
+    border: 2px solid transparent;
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: var(--font-medium);
+}
+
+.manager-chip:hover {
+    background: var(--bg-card-hover);
+}
+
+.manager-chip.selected {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--primary-500);
+}
+
+.manager-emoji {
+    font-size: var(--text-2xl);
+}
+
+/* ===== Priority Grid ===== */
+.priority-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-4);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== Footer ===== */
+.onboarding-footer {
+    padding: var(--space-6) 0;
+    display: flex;
+    justify-content: center;
+}
+
+.continue-btn {
+    min-width: 200px;
+}
+
+/* ===== Side Preview ===== */
+.onboarding-preview {
+    width: 350px;
+    padding: var(--space-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.preview-card {
+    width: 100%;
+    padding: var(--space-6);
+    border-radius: var(--radius-2xl);
+}
+
+.preview-card h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-6);
+    color: var(--gray-100);
+}
+
+.preview-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.preview-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.preview-label {
+    font-size: var(--text-sm);
+    color: var(--gray-400);
+}
+
+.preview-value {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--gray-100);
+}
+
+/* ===== OTP Screen ===== */
+.otp-screen {
+    text-align: center;
+    padding: var(--space-8);
+    max-width: 400px;
+    margin: auto;
+}
+
+.otp-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-6);
+}
+
+.otp-screen h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+}
+
+.otp-screen>p {
+    color: var(--gray-400);
+    margin-bottom: var(--space-8);
+}
+
+.phone-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2);
+    margin-bottom: var(--space-6);
+}
+
+.phone-prefix {
+    padding: 0 var(--space-3);
+    font-weight: var(--font-medium);
+    color: var(--gray-300);
+}
+
+.phone-input {
+    border: none !important;
+    background: transparent !important;
+    flex: 1;
+    font-size: var(--text-lg);
+    letter-spacing: 2px;
+}
+
+.otp-section {
+    padding: var(--space-6);
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-6);
+}
+
+.otp-sent {
+    color: var(--gray-400);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-4);
+}
+
+.otp-inputs {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+    margin-bottom: var(--space-4);
+}
+
+.otp-input {
+    width: 56px;
+    height: 56px;
+    text-align: center;
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    color: var(--gray-100);
+    transition: all var(--transition-fast);
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.otp-hint {
+    font-size: var(--text-xs);
+    color: var(--gray-500);
+}
+
+.otp-actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    .onboarding-preview {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .planning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
